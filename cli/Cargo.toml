@@ -78,6 +78,7 @@ dunce = { workspace = true }
 erased-serde = { workspace = true }
 etcetera = { workspace = true }
 futures = { workspace = true }
+garami = { workspace = true }
 gix = { workspace = true, optional = true }
 globset = { workspace = true }
 indexmap = { workspace = true }
@@ -113,6 +114,7 @@ tracing = { workspace = true }
 tracing-chrome = { workspace = true }
 tracing-subscriber = { workspace = true }
 unicode-width = { workspace = true }
+ukemi = { workspace = true }
 whoami = { workspace = true }
 percent-encoding = { workspace = true }
 

@@ -58,6 +58,7 @@ mod split;
 mod squash;
 mod status;
 mod tag;
+mod uke;
 mod undo;
 mod unsign;
 mod util;
@@ -154,6 +155,8 @@ enum Command {
     Undo(undo::UndoArgs),
     Unsign(unsign::UnsignArgs),
     #[command(subcommand)]
+    Uke(uke::UkeCommand),
+    #[command(subcommand)]
     Util(util::UtilCommand),
     Version(version::VersionArgs),
     #[command(subcommand)]
@@ -218,6 +221,7 @@ pub async fn run_command(ui: &mut Ui, command_helper: &CommandHelper) -> Result<
         Command::Tag(args) => tag::cmd_tag(ui, command_helper, args).await,
         Command::Undo(args) => undo::cmd_undo(ui, command_helper, args).await,
         Command::Unsign(args) => unsign::cmd_unsign(ui, command_helper, args).await,
+        Command::Uke(args) => uke::cmd_uke(ui, command_helper, args),
         Command::Util(args) => util::cmd_util(ui, command_helper, args).await,
         Command::Version(args) => version::cmd_version(ui, command_helper, args).await,
         Command::Workspace(args) => workspace::cmd_workspace(ui, command_helper, args).await,
