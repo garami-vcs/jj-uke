@@ -161,6 +161,8 @@ pub enum UkeRemoteCommand {
     Remove(UkeRemoteRemoveArgs),
     /// Change a native remote's HTTPS endpoint.
     SetUrl(UkeRemoteSetUrlArgs),
+    /// Change the account used for authenticated writes.
+    SetAccount(UkeRemoteSetAccountArgs),
 }
 
 /// Arguments for `jj uke remote add`.
@@ -212,6 +214,17 @@ pub struct UkeRemoteSetUrlArgs {
     /// New Ashi HTTPS endpoint.
     #[arg(value_hint = clap::ValueHint::Url)]
     endpoint: RemoteEndpoint,
+}
+
+/// Arguments for `jj uke remote set-account`.
+#[derive(clap::Args, Clone, Debug)]
+pub struct UkeRemoteSetAccountArgs {
+    /// Remote to update.
+    name: RemoteName,
+
+    /// Account DID used to authorize writes.
+    #[arg(value_name = "ACCOUNT_DID")]
+    account: String,
 }
 
 /// Authentication commands.
@@ -536,6 +549,15 @@ async fn cmd_uke_remote(
             load_remote(command, &args.name)?;
             let mut file = load_repo_config(ui, command.config_env())?;
             file.set_value(remote_key(&args.name, "endpoint"), args.endpoint.as_str())
+                .map_err(|error| {
+                    user_error_with_message("Failed to update native remote", error)
+                })?;
+            file.save()?;
+        }
+        UkeRemoteCommand::SetAccount(args) => {
+            load_remote(command, &args.name)?;
+            let mut file = load_repo_config(ui, command.config_env())?;
+            file.set_value(remote_key(&args.name, "account"), &args.account)
                 .map_err(|error| {
                     user_error_with_message("Failed to update native remote", error)
                 })?;

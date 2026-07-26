@@ -75,9 +75,16 @@ fn test_native_remote_configuration_and_dry_run_push() {
             "origin",
             "https://knot.example",
             "did:plc:repo",
-            "--account",
-            "did:plc:alice",
         ])
+        .success();
+    let output = work_dir.run_jj(["uke", "remote", "list"]);
+    insta::assert_snapshot!(output, @"
+    origin https://knot.example did:plc:repo
+    [EOF]
+    ");
+
+    work_dir
+        .run_jj(["uke", "remote", "set-account", "origin", "did:plc:alice"])
         .success();
     let output = work_dir.run_jj(["uke", "remote", "list"]);
     insta::assert_snapshot!(output, @"
