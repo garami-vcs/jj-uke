@@ -1,3 +1,9 @@
+> [!WARNING]
+> This is an unofficial, unmaintained fork of [Jujutsu](https://github.com/jj-vcs/jj). It adds
+> experimental `jj uke` commands for hosting repositories natively, without Git, using
+> [Garami](https://github.com/garami-vcs/garami). It was written largely with AI assistance and has
+> not been independently reviewed for security. For normal use, install upstream Jujutsu.
+
 <div class="title-block" style="text-align: center;" align="center">
 
 # Jujutsu—a version control system
